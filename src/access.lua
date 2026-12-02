@@ -281,20 +281,23 @@ end
 --
 -- ###########################################################################
 
-if permission ~= nil and ngx.req.get_headers()["Authorization"] ~= nil then
+-- ngx.req.get_headers(0) return all header, get_headers() return only the 100 first headers.
+local client_headers = ngx.req.get_headers(0)
+
+if permission ~= nil and client_headers["Authorization"] ~= nil then
     if permission["protect_against_basic_auth_spoofing"] ~= false then
         -- Ignore if not a Basic auth header
         -- otherwise, we interpret this as a Auth header spoofing attempt and clear it
-        local auth_header_from_client = ngx.req.get_headers()["Authorization"]
-        _, _, b64_cred = string.find(auth_header_from_client, "^Basic%s+(.+)$")
-        if b64_cred ~= nil then
+        local auth_header_from_client = client_headers["Authorization"]
+        if type(auth_header_from_client) ~= "string"
+            or string.find(string.lower(auth_header_from_client), "^basic%s") then
             ngx.req.clear_header("Authorization")
         end
     end
 end
 
 -- Clean all Yunohost Authentication Headers
-for k, v in pairs(ngx.req.get_headers()) do
+for k, v in pairs(client_headers) do
     if string.starts(string.lower(k), "ynh_") or string.starts(string.lower(k), "ynh-") then
         ngx.req.clear_header(k)
     end
