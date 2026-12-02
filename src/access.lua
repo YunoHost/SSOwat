@@ -289,8 +289,10 @@ if permission ~= nil and client_headers["Authorization"] ~= nil then
         -- Ignore if not a Basic auth header
         -- otherwise, we interpret this as a Auth header spoofing attempt and clear it
         local auth_header_from_client = client_headers["Authorization"]
-        if type(auth_header_from_client) ~= "string"
-            or string.find(string.lower(auth_header_from_client), "^basic%s") then
+        if
+            type(auth_header_from_client) ~= "string"
+            or string.find(string.lower(auth_header_from_client), "^basic%s")
+        then
             ngx.req.clear_header("Authorization")
         end
     end
