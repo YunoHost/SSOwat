@@ -1,3 +1,12 @@
+ssowat (12.1.2) stable; urgency=low
+
+  - workflows: Add build workflow (1273c0a)
+  - Improve header filtering (aca24df)
+
+  Thanks to all contributors <3 ! (Félix Piédallu, Josué Tille)
+
+ -- ljf <ljf@yunohost.org>  Thu, 03 Dec 2026 00:47:05 +0100
+
 ssowat (12.1.1) stable; urgency=low
 
   - Also cheanup headers starting ynh- from the client (8e0435f)
