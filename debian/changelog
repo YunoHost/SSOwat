@@ -1,3 +1,13 @@
+ssowat (13.0.3) testing; urgency=low
+
+  - workflows: Add build workflow (1273c0a)
+  - Merge branch 'trixie' into dev (b327ab9)
+  - Improve header filtering (54184f9)
+
+  Thanks to all contributors <3 ! (Alexandre Aubin, Félix Piédallu, Josué Tille)
+
+ -- ljf <ljf@yunohost.org>  Thu, 03 Dec 2026 00:47:05 +0100
+
 ssowat (13.0.2) testing; urgency=low
 
   - Fix github workflows for building debian packages
