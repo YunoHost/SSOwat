@@ -125,6 +125,7 @@ function get_config()
     -- Always skip the portal urls to avoid redirection looping.
     for domain, portal_url in pairs(conf["domain_portal_urls"]) do
         table.insert(conf["permissions"]["core_skipped"]["uris"], portal_url)
+        table.insert(conf["permissions"]["core_skipped"]["uris"], domain .. "/yunohost/sso")
     end
 
     return conf
